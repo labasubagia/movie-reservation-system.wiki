@@ -55,3 +55,18 @@ https://threedots.tech/post/database-transactions-in-go
 https://youtu.be/aRsea6FFAyA?si=5ZzQm9-b7xsX1XCb
 
 https://github.com/dipeshhkc/Golang-Gorm-MultiLayer-DB-Transaction
+
+# The Flat Folder Structure
+
+This project uses a flat structure. The main reason is that I don’t want to think too much about it (it’s a side project in my spare time); the project scope is also quite simple, and this structure also satisfies the current requirements of the project. 
+
+If you have a different idea and want to separate this project into several packages, you can easily do that by creating a folder for each file using the prefix name, e.g., `api_,` `service_,` `util_,` `repository_,`
+
+## Flat folder Structure References
+
+https://go.dev/doc/modules/layout
+
+https://www.calhoun.io/flat-application-structure/
+
+https://blog.logrocket.com/flat-structure-vs-layered-architecture-structuring-your-go-app/
+
