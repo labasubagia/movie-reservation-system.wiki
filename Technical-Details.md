@@ -142,6 +142,32 @@ func NewAPIErr(c echo.Context, err error) error {
 		Data:    nil,
 	})
 }
+
+// Example usage
+func (h *ReservationHandler) Pay(c echo.Context) error {
+	userID, _, _ := GetTokenInfo(c)
+
+	ctx := c.Request().Context()
+
+	ID, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		return NewAPIErr(c, NewErr(ErrInput, err, "id invalid"))
+	}
+
+	var reservation *Reservation
+	err = h.trxProvider.Transact(ctx, func(service *ServiceRegistry) error {
+		reservation, err = service.Reservation.Pay(ctx, userID, int64(ID))
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+	if err != nil {
+		return NewAPIErr(c, err)
+	}
+
+	return c.JSON(http.StatusOK, Response[*Reservation]{Message: "ok", Data: reservation})
+}
 ```
 If you think about it, this approach will act like a guard for the application from the external world.
 
