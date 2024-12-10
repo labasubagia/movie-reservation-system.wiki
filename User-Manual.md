@@ -23,7 +23,9 @@
 - manage own reservation (creating reservation requires cart data)
 
 # ER Diagram
-![movie_reservation_system - public](https://github.com/user-attachments/assets/3ebf6b0f-9af2-4780-91a6-15f4e60e4030)
+![movie_reservation_system](https://github.com/user-attachments/assets/3ebf6b0f-9af2-4780-91a6-15f4e60e4030)
+
+**Note**: This diagram was generated using DBeaver.
 
 # API Docs
 API Docs available in /swagger/index.html on local would be http://localhost:8000/swagger/index.html
