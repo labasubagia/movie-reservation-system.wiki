@@ -172,3 +172,8 @@ func (h *ReservationHandler) Pay(c echo.Context) error {
 If you think about it, this approach will act like a guard for the application from the external world.
 
 ![image](https://github.com/user-attachments/assets/e04665ad-4277-4da2-af07-df0ae02ff93b)
+
+# Testing
+In testing implementation, this project uses an integration test. The database is not mocked because it is an external dependency only related to this project. In other words, this database is owned by the project. This avoids duplication of logic when testing (mock, stub). Mocking still needs to be done if the project later needs to communicate with external dependencies used by other applications.
+
+![image](https://github.com/user-attachments/assets/d2a730c4-eb11-4404-9b47-33fa35d8c3ac)
