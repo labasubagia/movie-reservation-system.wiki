@@ -1,6 +1,6 @@
 This page describes several notes about technical details. This part is my notes about technical decisions in this project.
 
-## Error Handling
+# Error Handling
 Error handling is one of the vital parts of the application. The error means the application reaches an undesirable state due to invalid input or something wrong when processing data. In Go, an error is treated as a value. 
 
 In a layered application, the error value is passed to each layer. In this case, the handler layer (rest-API Handler) will convert every kind of error into their respective categories, e.g., Internal Server Error (500), Not Found (404), etc. 
